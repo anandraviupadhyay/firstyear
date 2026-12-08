@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Days of Us — To My Bachha ❤️</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Caveat & Patrick Hand for handwritten warmth, Lora & Nunito for clean readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDFBF7',
+            ivory: '#F8F3E9',
+            beige: '#EFE6D8',
+            mutedBrown: '#5C4938',
+            deepBrown: '#3E3024',
+            dustyPink: '#D99B9B',
+            subtleRed: '#B84A4A',
+          },
+          fontFamily: {
+            handwriting: ['"Caveat"', 'cursive'],
+            note: ['"Patrick Hand"', 'cursive'],
+            serifBody: ['"Lora"', 'serif'],
+            sansBody: ['"Nunito"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Paper Grain & Vintage Scrapbook Aesthetic */
+    :root {
+      --cream: #FDFBF7;
+      --ivory: #F8F3E9;
+      --beige: #EFE6D8;
+      --muted-brown: #5C4938;
+      --dusty-pink: #D99B9B;
+      --subtle-red: #B84A4A;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--muted-brown);
+      font-family: 'Lora', serif;
+      overflow-x: hidden;
+      /* Subtle vintage paper grain overlay */
+      background-image:
+        radial-gradient(rgba(92, 73, 56, 0.045) 1px, transparent 0),
+        radial-gradient(rgba(217, 155, 155, 0.05) 1px, transparent 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+    }
+
+    /* Scrapbook Page Sheet Styling */
+    .scrapbook-sheet {
+      background-color: var(--ivory);
+      border: 1px solid rgba(92, 73, 56, 0.14);
+      box-shadow:
+        0 10px 30px -10px rgba(92, 73, 56, 0.16),
+        0 2px 6px rgba(92, 73, 56, 0.06),
+        inset 0 0 40px rgba(239, 230, 216, 0.65);
+      position: relative;
+    }
+
+    /* Decorative subtle notebook lines */
+    .lined-paper {
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        rgba(92, 73, 56, 0.08) 32px
+      );
+      line-height: 32px;
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid {
+      background: #FFFFFF;
+      padding: 12px 12px 42px 12px;
+      border-radius: 6px;
+      box-shadow:
+        0 12px 24px -6px rgba(62, 48, 36, 0.22),
+        0 4px 8px -2px rgba(62, 48, 36, 0.1);
+      border: 1px solid rgba(92, 73, 56, 0.1);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+      position: relative;
+      overflow: visible;
+    }
+
+    .polaroid:hover,
+    .polaroid:active {
+      transform: translateY(-6px) scale(1.035) rotate(0deg) !important;
+      box-shadow:
+        0 24px 38px -8px rgba(62, 48, 36, 0.28),
+        0 8px 16px -2px rgba(184, 74, 74, 0.14);
+      z-index: 20;
+    }
+
+    /* Warm Film-Develop Light-Glint Shimmer on Polaroid Photos */
+    .polaroid-photo-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .polaroid-photo-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(
+        115deg,
+        transparent 0%,
+        rgba(255, 250, 240, 0.12) 40%,
+        rgba(255, 252, 245, 0.48) 50%,
+        rgba(255, 250, 240, 0.12) 60%,
+        transparent 100%
+      );
+      transform: skewX(-18deg);
+      transition: left 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .polaroid:hover .polaroid-photo-wrap::after,
+    .polaroid:active .polaroid-photo-wrap::after {
+      left: 145%;
+    }
+
+    /* Ornate Feature Polaroid for the Traditional Black Outfits Photo */
+    /* Ambient Floating Hearts & Warm Bokeh Dust */
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8) rotate(-6deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(14px) scale(1.02) rotate(10deg);
+      }
+      85% {
+        opacity: 0.32;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-10px) scale(1.15) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -36px;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes bokehFloat {
+      0%, 100% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0.18;
+      }
+      50% {
+        transform: translateY(-28px) scale(1.2);
+        opacity: 0.55;
+      }
+    }
+
+    .bokeh-sparkle {
+      position: fixed;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 232, 198, 0.9) 0%, rgba(217, 155, 155, 0.25) 65%, transparent 100%);
+      pointer-events: none;
+      z-index: 1;
+      animation: bokehFloat ease-in-out infinite;
+    }
+
+    /* Gentle Romantic Heartbeat Pulse */
+    @keyframes gentleHeartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.18); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.13); }
+      70% { transform: scale(1); }
+    }
+
+    .heartbeat-icon {
+      display: inline-block;
+      animation: gentleHeartbeat 2.4s ease-in-out infinite;
+    }
+
+    /* Animated Handwritten SVG Ink Underline */
+    .ink-underline-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+    }
+
+    .in-view .ink-underline-path,
+    .active-page .ink-underline-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Staggered Scroll & Page-Turn Reveal Animations */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .in-view .reveal-item,
+    .active-page .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stagger-1 { transition-delay: 0.08s; }
+    .stagger-2 { transition-delay: 0.18s; }
+    .stagger-3 { transition-delay: 0.28s; }
+    .stagger-4 { transition-delay: 0.38s; }
+    .stagger-5 { transition-delay: 0.48s; }
+    .stagger-6 { transition-delay: 0.58s; }
+
+    /* Interactive Heart-Burst Particles on Click/Tap */
+    @keyframes burstOut {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4);
+        opacity: 1;
+      }
+      70% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: burstOut 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Envelope & Wax-Seal Break Animation */
+    .envelope-wrapper {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+    .envelope-wrapper:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 20px 35px -10px rgba(184, 74, 74, 0.25);
+    }
+
+    @keyframes sealCrack {
+      0% { transform: scale(1) rotate(0deg); }
+      30% { transform: scale(1.25) rotate(-8deg); }
+      65% { transform: scale(0.92) rotate(6deg); }
+      100% { transform: scale(1.35) rotate(0deg); opacity: 0.25; }
+    }
+
+    .wax-seal-breaking {
+      animation: sealCrack 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes letterModalUnfold {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.93) rotateX(8deg);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+      }
+    }
+
+    .letter-unfold-anim {
+      animation: letterModalUnfold 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Single-Page Flip Mode Transitions */
+    .chapter-section {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .scrapbook-flip-mode .chapter-section {
+      display: none;
+    }
+
+    .scrapbook-flip-mode .chapter-section.active-page {
+      display: block;
+      animation: pageTurnIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageTurnIn {
+      from {
+        opacity: 0;
+        transform: perspective(1100px) translateX(24px) rotateY(-6deg);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(1100px) translateX(0) rotateY(0deg);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D99B9B;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-dustyPink/30 selection:text-deepBrown">
+
+  <!-- Ambient Floating Hearts Container -->
+  <div id="hearts-container" aria-hidden="true"></div>
+
+  <!-- Sticky Top Scrapbook Ribbon Navigation -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-mutedBrown/15 shadow-sm">
+    <!-- Top Reading / Chapter Progress Ribbon -->
+    <div class="w-full h-1 bg-beige/80 overflow-hidden">
+      <div id="readingProgressBar" class="h-full bg-gradient-to-r from-dustyPink via-subtleRed to-dustyPink transition-all duration-300 ease-out" style="width: 12.5%;"></div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <a href="#cover" class="flex items-center gap-2 group">
+        <span class="text-subtleRed text-xl heartbeat-icon">❤️</span>
+        <span class="font-handwriting text-2xl sm:text-3xl font-bold text-deepBrown tracking-wide">
+          365 Days of Us
+        </span>
+      </a>
+
+      <!-- View Mode Toggle & Quick Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Subtle Heart-Burst Button -->
+        <button
+          id="sendLoveBtn"
+          type="button"
+          class="px-2.5 py-1.5 rounded-full text-xs sm:text-sm font-sansBody font-semibold bg-dustyPink/20 hover:bg-dustyPink/40 text-subtleRed border border-dustyPink/50 transition flex items-center gap-1 shadow-sm"
+          title="Tap for a shower of hearts"
+        >
+          <span>💖</span>
+          <span class="hidden md:inline">Send Love</span>
+        </button>
+
+        <!-- Toggle between Scroll View and Flip-Through Scrapbook Page Mode -->
+        <button
+          id="viewModeToggle"
+          type="button"
+          class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-sansBody font-semibold bg-beige hover:bg-dustyPink/30 text-mutedBrown border border-mutedBrown/20 transition flex items-center gap-1.5 shadow-sm"
+          title="Switch between full scroll and page-by-page flip view"
+        >
+          <span id="viewModeIcon">📖</span>
+          <span id="viewModeLabel">Scrapbook Flip Mode</span>
+        </button>
+
+        <!-- Local Photo Preview Loader (Helps test photos locally before pushing to GitHub) -->
+        <label
+          for="localPhotoInput"
+          class="cursor-pointer px-3 py-1.5 rounded-full text-xs sm:text-sm font-sansBody font-semibold bg-ivory hover:bg-dustyPink/25 text-subtleRed border border-subtleRed/30 transition flex items-center gap-1.5 shadow-sm"
+          title="Select your 10 photos from your phone/PC to preview immediately"
+        >
+          <span>📷</span>
+          <span class="hidden sm:inline">Preview Local Photos</span>
+          <span class="sm:hidden">Photos</span>
+        </label>
+        <input
+          id="localPhotoInput"
+          type="file"
+          accept="image/*"
+          multiple
+          class="hidden"
+        />
+      </div>
+    </div>
+
+    <!-- Chapter Quick-Jump Pills -->
+    <nav aria-label="Scrapbook Chapters" class="max-w-5xl mx-auto px-3 sm:px-6 pb-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-max text-xs sm:text-sm font-sansBody">
+        <button data-target="cover" class="nav-pill px-3 py-1 rounded-full bg-subtleRed text-white font-semibold transition">Cover</button>
+        <button data-target="chapter-1" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">1. How It Started</button>
+        <button data-target="chapter-2" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">2. 8 Dec 2025</button>
+        <button data-target="chapter-3" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">3. Little Moments</button>
+        <button data-target="chapter-4" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">4. Things I Love</button>
+        <button data-target="chapter-5" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">5. Ups &amp; Downs</button>
+        <button data-target="chapter-6" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">6. My Promises</button>
+        <button data-target="chapter-7" class="nav-pill px-3 py-1 rounded-full bg-ivory hover:bg-beige text-mutedBrown transition">7. Your Letter 💌</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Toast Banner for Local Photo Preview Feedback -->
+  <div id="photoToast" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-deepBrown text-cream px-5 py-3 rounded-2xl shadow-xl text-sm font-sansBody flex items-center gap-3 max-w-[92vw]">
+    <span id="photoToastText">Photos loaded into scrapbook!</span>
+    <button type="button" onclick="document.getElementById('photoToast').classList.add('hidden')" class="text-dustyPink font-bold ml-2">✕</button>
+  </div>
+
+  <!-- Main Scrapbook Container -->
+  <main id="scrapbookContainer" class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-24 space-y-12 sm:space-y-16 relative z-10">
+
+    <!-- =========================================================
+         COVER / HERO SECTION
+    ========================================================== -->
+    <section id="cover" class="chapter-section active-page in-view scrapbook-sheet rounded-3xl p-6 sm:p-12 text-center overflow-hidden">
+      <!-- Corner Washi Tapes on Scrapbook Cover -->
+      <div class="washi-tape washi-top-left"></div>
+      <div class="washi-tape beige-tape washi-top-right"></div>
+
+      <!-- Date Badge -->
+      <div class="reveal-item stagger-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-beige/90 border border-mutedBrown/20 text-mutedBrown font-sansBody text-xs sm:text-sm font-semibold tracking-wider uppercase mb-4">
+        <span>✨ First Anniversary Scrapbook ✨</span>
+      </div>
+
+      <!-- Main Title with Animated SVG Ink Underline -->
+      <div class="reveal-item stagger-2">
+        <h1 class="font-handwriting text-5xl sm:text-7xl font-bold text-deepBrown leading-tight">
+          365 Days of Us — To My Bachha <span class="text-subtleRed heartbeat-icon">❤️</span>
+        </h1>
+        <svg class="w-64 sm:w-96 h-4 mx-auto mt-1 text-subtleRed/75" viewBox="0 0 320 14" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M4 10C82 3 218 2 316 9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <!-- Subtitle -->
+      <p class="reveal-item stagger-2 font-note text-2xl sm:text-3xl text-subtleRed mt-2">
+        8 December 2025 – 8 December 2026
+      </p>
+
+      <!-- Live Days Counter Pill -->
+      <div class="reveal-item stagger-3 mt-6 inline-block bg-cream/95 border border-dustyPink/60 rounded-2xl px-5 py-3 shadow-sm">
+        <p class="font-sansBody text-xs uppercase tracking-widest text-mutedBrown/80 font-semibold">Together Since 8 December 2025</p>
+        <div id="liveCounter" class="font-handwriting text-3xl sm:text-4xl font-bold text-subtleRed mt-0.5">
+          365 Days of Loving You ❤️
+        </div>
+      </div>
+
+      <!-- Featured Ornate Polaroid Frame (Traditional Black Outfits Photo: 56241.png) -->
+      <div class="reveal-item stagger-4 mt-8 sm:mt-10 max-w-sm sm:max-w-md mx-auto">
+        <div id="coverPolaroid" class="polaroid polaroid-featured rotate-[-1.5deg] cursor-pointer" title="Tap for a little surprise ❤️">
+          <div class="washi-tape rose-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-[4/5] w-full rounded bg-beige/60 relative">
+            <img
+              src="images/traditional.jpeg"
+              data-filename="56241.png"
+              alt="Us in our traditional black outfits"
+              class="scrapbook-photo w-full h-full object-cover"
+              onerror="handleImageFallback(this, '56241.png', 'Us in Black Traditional Outfits ❤️')"
+            />
+          </div>
+          <p class="font-handwriting text-2xl sm:text-3xl text-deepBrown mt-3 text-center">
+            My favourite person in every universe ❤️
+          </p>
+          <p class="font-sansBody text-xs text-mutedBrown/75 text-center mt-0.5">
+            One full year down, forever left to go. (Tap photo for ❤️)
+          </p>
+        </div>
+      </div>
+
+      <!-- Intro Note -->
+      <p class="reveal-item stagger-5 max-w-xl mx-auto mt-8 text-base sm:text-lg text-mutedBrown leading-relaxed">
+        I built this little corner of the internet just for you, bachha. Somewhere along the last 365 days, you stopped being just a part of my day and became the safest part of my entire life. Every memory, every laugh, and every quiet truth I sometimes struggle to say out loud is right here for you.
+      </p>
+
+      <!-- Scroll / Start Reading CTA -->
+      <div class="reveal-item stagger-6 mt-7 flex flex-wrap justify-center gap-3">
+        <button
+          type="button"
+          onclick="goToSection('chapter-1')"
+          class="px-6 py-3 rounded-full bg-subtleRed hover:bg-subtleRed/90 text-white font-sansBody font-semibold text-sm sm:text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition flex items-center gap-2"
+        >
+          <span>Open Chapter 1</span>
+          <span>→</span>
+        </button>
+        <button
+          type="button"
+          onclick="goToSection('chapter-7')"
+          class="px-5 py-3 rounded-full bg-beige hover:bg-dustyPink/30 text-deepBrown font-sansBody font-semibold text-sm sm:text-base border border-mutedBrown/20 hover:-translate-y-0.5 transition"
+        >
+          Jump to Your Letter 💌
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 1: HOW IT ALL STARTED
+    ========================================================== -->
+    <section id="chapter-1" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape beige-tape washi-top-left"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 01</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-6">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          How It All Started
+        </h2>
+        <svg class="w-48 h-3 mt-0.5 text-dustyPink" viewBox="0 0 220 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C65 3 155 3 217 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Story Text -->
+        <div class="reveal-item stagger-2 md:col-span-7 space-y-4 text-base sm:text-lg leading-relaxed text-mutedBrown">
+          <p>
+            If someone had told us back when we were just normal college friends—sitting around the college mess, talking in groups like everyone else—that we’d be celebrating one full year together today, I honestly wouldn’t have believed them. Nothing about us started with fireworks; it started with simple, everyday conversations where I didn’t even realize how much space you were quietly taking up in my head.
+          </p>
+          <p>
+            Towards the end of our second semester, something shifted inside me. Feelings started growing slowly, without warning, and I kept all of it locked away because I didn’t know what to do with it.
+          </p>
+          <p>
+            By the third semester, when we started spending more time together—sometimes just the two of us—it became impossible to pretend anymore. I still remember the exact moment I knew I couldn’t stay just a friend: seeing you spend time with another guy in the group gave me a sharp, quiet sting of jealousy I couldn’t shake off.
+          </p>
+          <div class="bg-cream/90 border-l-4 border-dustyPink p-4 rounded-r-xl italic text-deepBrown">
+            For more than four months, I carried those feelings silently in my chest—until thinking about you consumed me so much that I couldn’t even focus properly with our exams right around the corner.
+          </div>
+        </div>
+
+        <!-- Candid Polaroid Photo (56353.jpg) -->
+        <div class="reveal-item stagger-3 md:col-span-5">
+          <div class="polaroid rotate-[2deg] max-w-xs mx-auto">
+            <div class="washi-tape washi-top-center"></div>
+            <div class="polaroid-photo-wrap aspect-[4/5] w-full rounded bg-beige/60">
+              <img
+                src="images/college.jpeg"
+                data-filename="56353.jpg"
+                alt="Where our college days turned into us"
+                class="scrapbook-photo w-full h-full object-cover"
+                onerror="handleImageFallback(this, '56353.jpg', 'College Days & Quiet Feelings')"
+              />
+            </div>
+            <p class="font-handwriting text-2xl text-deepBrown mt-3 text-center">
+              From college mess talks to you on my mind 24/7
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 2: THE DAY EVERYTHING CHANGED (8 DECEMBER 2025)
+    ========================================================== -->
+    <section id="chapter-2" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape washi-top-right"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-subtleRed/15 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 02 • The Turning Point</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-6">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          The Day Everything Changed — 8 December 2025
+        </h2>
+        <svg class="w-60 sm:w-80 h-3 mt-0.5 text-subtleRed/65" viewBox="0 0 300 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C85 3 215 3 297 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <!-- Polaroid Photo (56354.jpg) -->
+        <div class="reveal-item stagger-3 md:col-span-5 order-2 md:order-1">
+          <div class="polaroid rotate-[-2deg] max-w-xs mx-auto">
+            <div class="washi-tape beige-tape washi-top-center"></div>
+            <div class="polaroid-photo-wrap aspect-[4/5] w-full rounded bg-beige/60">
+              <img
+                src="images/memory.jpeg"
+                data-filename="images/memory.jpeg"
+                alt="Memories"
+                class="scrapbook-photo w-full h-full object-cover"
+                onerror="handleImageFallback(this, '56354.jpg', '8 December 2025 — Day One')"
+              />
+            </div>
+            <p class="font-handwriting text-2xl text-deepBrown mt-3 text-center">
+              8 Dec 2025 — the best decision of our lives
+            </p>
+          </div>
+        </div>
+
+        <!-- Story Text -->
+        <div class="reveal-item stagger-2 md:col-span-7 space-y-4 text-base sm:text-lg leading-relaxed text-mutedBrown order-1 md:order-2">
+          <p>
+            Finally, one random afternoon right before exams, I couldn’t keep it inside anymore. My hands were practically shaking when I typed out my confession and sent it to you over text. Your reply still makes me smile every single time I picture it—you were so caught off guard that you thought I was messing with you:
+          </p>
+
+          <!-- Chat Bubble / Sticky Quote -->
+          <div class="bg-cream border border-dustyPink/60 rounded-2xl p-4 shadow-sm max-w-md hover:scale-[1.02] transition-transform">
+            <p class="font-note text-xl sm:text-2xl text-subtleRed">
+              “Anand, don't do such prank with me.”
+            </p>
+            <span class="text-xs font-sansBody text-mutedBrown/70 block mt-1">— You, genuinely thinking I was joking 😄</span>
+          </div>
+
+          <p>
+            Then came <strong>8 December 2025</strong>. The day started off funny—the proctor took my ID card because I hadn’t worn a shirt underneath my hoodie, and I had to go collect it around 3:30 PM. We ended up spending the entire day together.
+          </p>
+          <p>
+            Somewhere in the middle of all that laughter, we sat and talked honestly, and you trusted me enough to open up about your past. That trust meant more to me than you’ll ever know. That day, we chose each other—and when it was finally time to say goodbye at the end of the evening, it felt completely different from every goodbye before it. For the first time, my heart felt like it belonged somewhere.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 3: LITTLE MOMENTS, BIG MEMORIES
+    ========================================================== -->
+    <section id="chapter-3" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape beige-tape washi-top-left"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 03</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-4">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          Little Moments, Big Memories
+        </h2>
+        <svg class="w-56 h-3 mt-0.5 text-dustyPink" viewBox="0 0 240 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C75 3 165 3 237 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="reveal-item stagger-2 space-y-4 text-base sm:text-lg leading-relaxed text-mutedBrown mb-8">
+        <p>
+          Before our last exam, we visited the temple together—and that’s where I held your hand for the very first time. I still remember every detail of that second: how soft and slightly cold your fingers felt in mine, and how calm everything around us suddenly became. Even today, every single time I hold your hand, that exact same warmth and peace rushes back to me all over again.
+        </p>
+        <p>
+          And I still carry one sentence of yours tucked safely inside my heart—the day you told me that you could leave everyone in your life just to be with me. Hearing how fiercely and sincerely you chose us made me realize I was holding something rare.
+        </p>
+      </div>
+
+      <!-- Candid Polaroid Scrapbook Wall (7 Photos Grid with Staggered Reveals) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 pt-2">
+        <!-- Photo 1: 56362.jpg -->
+        <div class="reveal-item stagger-1 polaroid rotate-[-1.8deg]">
+          <div class="washi-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/candid.jpeg" data-filename="56362.jpg" alt="Candid selfie together" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56362.jpg', 'Candid Selfie Together')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">Just us being us ❤️</p>
+        </div>
+
+        <!-- Photo 2: 56355.jpg -->
+        <div class="reveal-item stagger-2 polaroid rotate-[1.5deg]">
+          <div class="washi-tape beige-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/mall.jpeg" data-filename="56355.jpg" alt="Mall outing memory" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56355.jpg', 'Mall Outing Together')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">Wandering around together</p>
+        </div>
+
+        <!-- Photo 3: 56356.jpg -->
+        <div class="reveal-item stagger-3 polaroid rotate-[-1.2deg]">
+          <div class="washi-tape rose-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/greenery.jpeg" data-filename="56356.jpg" alt="Greenery moment" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56356.jpg', 'Quiet Walk in the Greenery')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">Peaceful afternoons with you</p>
+        </div>
+
+        <!-- Photo 4: 56357.jpg -->
+        <div class="reveal-item stagger-2 polaroid rotate-[2deg]">
+          <div class="washi-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/smile.jpeg" data-filename="56357.jpg" alt="Smiling together outdoors" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56357.jpg', 'Outdoor Smile')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">My favourite smile</p>
+        </div>
+
+        <!-- Photo 5: 56364.jpg -->
+        <div class="reveal-item stagger-3 polaroid rotate-[-1.5deg]">
+          <div class="washi-tape beige-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/together.jpeg" data-filename="56364.jpg" alt="Together in greenery" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56364.jpg', 'Another Day Together')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">Every moment counts</p>
+        </div>
+
+        <!-- Photo 6: 56361.jpg -->
+        <div class="reveal-item stagger-4 polaroid rotate-[1.4deg]">
+          <div class="washi-tape rose-tape washi-top-center"></div>
+          <div class="polaroid-photo-wrap aspect-square rounded bg-beige/60">
+            <img src="images/redandblack.jpeg" data-filename="56361.jpg" alt="Red dress and black shirt memory" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56361.jpg', 'Red Dress & Black Shirt')" />
+          </div>
+          <p class="font-handwriting text-xl text-deepBrown mt-2.5 text-center">Looking gorgeous as always</p>
+        </div>
+      </div>
+
+      <!-- Highlighted Wide Polaroid: 56358.png -->
+      <div class="reveal-item stagger-5 mt-8 max-w-md mx-auto">
+        <div class="polaroid rotate-[0.8deg]">
+          <div class="washi-tape washi-top-left"></div>
+          <div class="washi-tape beige-tape washi-top-right"></div>
+          <div class="polaroid-photo-wrap aspect-[4/3] rounded bg-beige/60">
+            <img src="images/special.jpeg" data-filename="56358.png" alt="Special moment together" class="scrapbook-photo w-full h-full object-cover" onerror="handleImageFallback(this, '56358.png', 'Us — 365 Days of Memories')" />
+          </div>
+          <p class="font-handwriting text-2xl text-deepBrown mt-3 text-center">
+            Holding your hand still feels just like that first day at the temple ❤️
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 4: THINGS I LOVE ABOUT YOU (INTERACTIVE FLIP CARDS)
+    ========================================================== -->
+    <section id="chapter-4" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape rose-tape washi-top-right"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 04 • Tap Cards to Flip</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-2">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          Things I Love About You
+        </h2>
+        <svg class="w-52 h-3 mt-0.5 text-dustyPink" viewBox="0 0 220 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C70 3 150 3 217 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="reveal-item stagger-1 font-sansBody text-sm text-mutedBrown/80 mb-7">
+        Tap or click any sticky note card below to flip it over ✨
+      </p>
+
+      <!-- Interactive Flip Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <!-- Card 1: Daily Lunch Care -->
+        <div class="reveal-item stagger-1 flip-card h-56" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-cream border-2 border-dustyPink/50 p-6 flex flex-col items-center justify-center text-center shadow-md hover:shadow-lg transition-shadow">
+              <span class="text-4xl mb-2">🍱</span>
+              <h3 class="font-handwriting text-3xl font-bold text-deepBrown">Daily Lunch Care</h3>
+              <span class="mt-3 text-xs font-sansBody font-semibold text-subtleRed bg-dustyPink/20 px-3 py-1 rounded-full">Tap to read note →</span>
+            </div>
+            <div class="flip-card-back bg-beige border-2 border-subtleRed/40 p-6 flex flex-col items-center justify-center text-center shadow-md">
+              <p class="text-base sm:text-lg text-deepBrown leading-relaxed">
+                Bringing lunch for me almost every single day—and even when you’re mad at me or right after we’ve had a fight, you still make sure I eat. Nobody has ever cared for me like that, bachha.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Your Childlike Smile & Laugh -->
+        <div class="reveal-item stagger-2 flip-card h-56" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-cream border-2 border-dustyPink/50 p-6 flex flex-col items-center justify-center text-center shadow-md hover:shadow-lg transition-shadow">
+              <span class="text-4xl mb-2">😊</span>
+              <h3 class="font-handwriting text-3xl font-bold text-deepBrown">Your Childlike Smile &amp; Laugh</h3>
+              <span class="mt-3 text-xs font-sansBody font-semibold text-subtleRed bg-dustyPink/20 px-3 py-1 rounded-full">Tap to read note →</span>
+            </div>
+            <div class="flip-card-back bg-beige border-2 border-subtleRed/40 p-6 flex flex-col items-center justify-center text-center shadow-md">
+              <p class="text-base sm:text-lg text-deepBrown leading-relaxed">
+                That pure, unguarded, childlike smile and laugh of yours—no matter how heavy or exhausting my day has been, one genuine smile from you makes everything feel lighter.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: "Maa Kali" Mode -->
+        <div class="reveal-item stagger-3 flip-card h-56" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-cream border-2 border-dustyPink/50 p-6 flex flex-col items-center justify-center text-center shadow-md hover:shadow-lg transition-shadow">
+              <span class="text-4xl mb-2">😤❤️</span>
+              <h3 class="font-handwriting text-3xl font-bold text-deepBrown">“Maa Kali” Mode</h3>
+              <span class="mt-3 text-xs font-sansBody font-semibold text-subtleRed bg-dustyPink/20 px-3 py-1 rounded-full">Tap to read note →</span>
+            </div>
+            <div class="flip-card-back bg-beige border-2 border-subtleRed/40 p-6 flex flex-col items-center justify-center text-center shadow-md">
+              <p class="text-base sm:text-lg text-deepBrown leading-relaxed">
+                When you get angry and refuse to listen to a single word—earning your title “Maa Kali”—only to cool down later, understand everything, and sometimes even apologise so softly it melts me completely.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Sweetly Immature, Deeply Mature -->
+        <div class="reveal-item stagger-4 flip-card h-56" onclick="this.classList.toggle('flipped')">
+          <div class="flip-card-inner">
+            <div class="flip-card-front bg-cream border-2 border-dustyPink/50 p-6 flex flex-col items-center justify-center text-center shadow-md hover:shadow-lg transition-shadow">
+              <span class="text-4xl mb-2">🍫✨</span>
+              <h3 class="font-handwriting text-3xl font-bold text-deepBrown">Sweetly Immature, Deeply Mature</h3>
+              <span class="mt-3 text-xs font-sansBody font-semibold text-subtleRed bg-dustyPink/20 px-3 py-1 rounded-full">Tap to read note →</span>
+            </div>
+            <div class="flip-card-back bg-beige border-2 border-subtleRed/40 p-6 flex flex-col items-center justify-center text-center shadow-md">
+              <p class="text-base sm:text-lg text-deepBrown leading-relaxed">
+                How you can be adorably immature and picky when it comes to food, yet quietly mature, thoughtful, and strong when it comes to real life and the people you love.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signature Quote Banner -->
+      <div class="reveal-item stagger-5 mt-7 bg-cream/95 border border-dustyPink rounded-2xl p-5 text-center shadow-sm cursor-pointer hover:scale-[1.01] transition-transform" onclick="triggerHeartBurst(event)">
+        <p class="font-handwriting text-3xl sm:text-4xl font-bold text-subtleRed">
+          “I love you more, bachha.” <span class="heartbeat-icon">❤️</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 5: THROUGH EVERY UPS AND DOWNS
+    ========================================================== -->
+    <section id="chapter-5" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape beige-tape washi-top-left"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 05</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-6">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          Through Every Ups and Downs
+        </h2>
+        <svg class="w-56 h-3 mt-0.5 text-dustyPink" viewBox="0 0 240 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C75 3 165 3 237 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="space-y-5 text-base sm:text-lg leading-relaxed text-mutedBrown">
+        <p class="reveal-item stagger-2">
+          Our first year wasn’t always easy, and I never want to pretend it was all smooth. We’ve had real arguments, misunderstandings, and days where we hurt each other without meaning to. I know there were moments where I unintentionally hurt you, and yet you still chose to forgive me and stay.
+        </p>
+
+        <p class="reveal-item stagger-3">
+          There’s one moment I still regret deeply and consider one of the stupidest things I’ve ever done—that day in the library when you got angry and walked outside, and because I wasn’t feeling well, I went straight back to my hostel instead of walking out after you to talk things through. You deserved me showing up for you in that moment, and I’m truly sorry for the times I let you down.
+        </p>
+
+        <div class="reveal-item stagger-4 bg-beige/70 rounded-2xl p-5 border border-mutedBrown/15 text-deepBrown">
+          Before you came into my life, I used to keep everything bottled up inside. Between family stress, college pressure, and personal things, I stayed closed-off—I didn’t even cry when I lost my father. Yet with you, for the first time in my life, I felt safe enough to let my walls fall down and actually cry.
+        </div>
+
+        <!-- Emotional Core Memory Card -->
+        <div class="reveal-item stagger-5 bg-cream border-l-4 border-subtleRed rounded-r-2xl p-5 shadow-sm">
+          <p class="text-deepBrown">
+            I will never forget the day you said you didn’t want to be together anymore, and the fear of losing you broke me so badly that I cried right in front of you. Seeing my tears, you didn’t walk away—you held onto me and said:
+          </p>
+          <p class="font-handwriting text-3xl text-subtleRed font-bold mt-2">
+            “Bachha, I can't see you crying. I will never leave you.”
+          </p>
+          <p class="text-sm text-mutedBrown mt-2">
+            Thank you for softening me, for being my safe place, and for holding me together when I couldn’t do it myself.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 6: MY PROMISES TO YOU
+    ========================================================== -->
+    <section id="chapter-6" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10">
+      <div class="washi-tape washi-top-right"></div>
+
+      <div class="reveal-item stagger-1 flex items-center gap-3 mb-2">
+        <span class="px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider">Chapter 06</span>
+        <span class="h-px flex-1 bg-mutedBrown/15"></span>
+      </div>
+
+      <div class="reveal-item stagger-1 mb-6">
+        <h2 class="font-handwriting text-4xl sm:text-5xl font-bold text-deepBrown">
+          My Promises to You
+        </h2>
+        <svg class="w-48 h-3 mt-0.5 text-dustyPink" viewBox="0 0 210 12" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M3 8C65 3 145 3 207 8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="space-y-4">
+        <!-- Promise 1 -->
+        <div class="reveal-item stagger-2 bg-cream/95 border border-mutedBrown/15 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:translate-x-1 transition-transform">
+          <span class="w-9 h-9 rounded-full bg-subtleRed text-white font-handwriting text-2xl font-bold flex items-center justify-center shrink-0 mt-0.5">1</span>
+          <div>
+            <h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-deepBrown">Building Our Future Together</h3>
+            <p class="text-base sm:text-lg text-mutedBrown mt-1 leading-relaxed">
+              I promise to work hard every single day to build a stable career and a strong life so I can marry you as soon as possible and never have to say goodbye at the end of the day again.
+            </p>
+          </div>
+        </div>
+
+        <!-- Promise 2 -->
+        <div class="reveal-item stagger-3 bg-cream/95 border border-mutedBrown/15 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:translate-x-1 transition-transform">
+          <span class="w-9 h-9 rounded-full bg-subtleRed text-white font-handwriting text-2xl font-bold flex items-center justify-center shrink-0 mt-0.5">2</span>
+          <div>
+            <h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-deepBrown">Always Right Beside You</h3>
+            <p class="text-base sm:text-lg text-mutedBrown mt-1 leading-relaxed">
+              I promise to stand right beside you in every happy celebration and every heavy, sad day—especially when you feel overwhelmed and just need someone to hold your hand and listen.
+            </p>
+          </div>
+        </div>
+
+        <!-- Promise 3 -->
+        <div class="reveal-item stagger-4 bg-cream/95 border border-mutedBrown/15 rounded-2xl p-5 flex items-start gap-4 shadow-sm hover:translate-x-1 transition-transform">
+          <span class="w-9 h-9 rounded-full bg-subtleRed text-white font-handwriting text-2xl font-bold flex items-center justify-center shrink-0 mt-0.5">3</span>
+          <div>
+            <h3 class="font-handwriting text-2xl sm:text-3xl font-bold text-deepBrown">Choosing Us Over Every Fight</h3>
+            <p class="text-base sm:text-lg text-mutedBrown mt-1 leading-relaxed">
+              No matter what disagreements or fights come our way, I promise I will never walk away or let anger break what we have built together.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 7: OUR STORY HAS JUST BEGUN + WAX-SEALED LETTER
+    ========================================================== -->
+    <section id="chapter-7" class="chapter-section scrapbook-sheet rounded-3xl p-6 sm:p-10 text-center">
+      <div class="washi-tape beige-tape washi-top-left"></div>
+      <div class="washi-tape rose-tape washi-top-right"></div>
+
+      <div class="reveal-item stagger-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-dustyPink/25 text-subtleRed font-sansBody text-xs font-bold uppercase tracking-wider mb-3">
+        Chapter 07 • Forever Starts Here
+      </div>
+
+      <div class="reveal-item stagger-1 mb-4">
+        <h2 class="font-handwriting text-4xl sm:text-6xl font-bold text-deepBrown">
+          Our Story Has Just Begun
+        </h2>
+        <svg class="w-60 sm:w-80 h-3.5 mx-auto mt-0.5 text-subtleRed/70" viewBox="0 0 300 14" fill="none" aria-hidden="true">
+          <path class="ink-underline-path" d="M4 10C90 3 210 3 296 9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <p class="reveal-item stagger-2 max-w-xl mx-auto text-base sm:text-lg text-mutedBrown leading-relaxed mb-8">
+        365 days down, and this is still only the very beginning of us. Here’s to every anniversary waiting ahead of us, to holding your hand through everything life brings, and to building our forever together, bachha.
+      </p>
+
+      <!-- Interactive Wax-Sealed Envelope Card -->
+      <div class="reveal-item stagger-3 max-w-md mx-auto my-6">
+        <button
+          id="openEnvelopeBtn"
+          type="button"
+          onclick="openWaxSealedLetter(event)"
+          class="envelope-wrapper w-full bg-beige hover:bg-beige/90 border-2 border-dashed border-subtleRed/50 rounded-2xl p-7 shadow-lg text-center relative group cursor-pointer"
+        >
+          <!-- Wax Seal -->
+          <div id="waxSealBadge" class="w-16 h-16 rounded-full bg-subtleRed text-cream mx-auto flex items-center justify-center shadow-md border-4 border-dustyPink/60 group-hover:scale-110 transition-transform">
+            <span class="text-2xl">💌</span>
+          </div>
+          <h3 class="font-handwriting text-3xl sm:text-4xl font-bold text-deepBrown mt-3">
+            A Note For You, Bachha
+          </h3>
+          <p class="font-sansBody text-sm text-subtleRed font-semibold mt-1">
+            Tap to break the wax seal &amp; open your anniversary letter ✨
+          </p>
+        </button>
+      </div>
+
+      <!-- Sign-off -->
+      <div class="reveal-item stagger-4 mt-8 pt-6 border-t border-mutedBrown/15">
+        <p class="font-handwriting text-3xl text-deepBrown">
+          Happy 1st Anniversary, My Bachha <span class="heartbeat-icon">❤️</span>
+        </p>
+        <p class="font-sansBody text-sm text-mutedBrown/80 mt-1">
+          Forever yours, Anand
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Floating Page Flip Controls (Visible in Scrapbook Flip Mode) -->
+  <div id="flipControlsBar" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-deepBrown/95 text-cream px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-4 border border-dustyPink/30">
+    <button id="prevPageBtn" type="button" class="px-3 py-1 rounded-full bg-mutedBrown hover:bg-subtleRed text-xs sm:text-sm font-sansBody font-semibold transition">
+      ← Prev Page
+    </button>
+    <span id="pageIndicator" class="font-handwriting text-xl sm:text-2xl tracking-wide text-dustyPink">
+      Page 1 of 8
+    </span>
+    <button id="nextPageBtn" type="button" class="px-3 py-1 rounded-full bg-subtleRed hover:bg-subtleRed/80 text-xs sm:text-sm font-sansBody font-semibold transition">
+      Next Page →
+    </button>
+  </div>
+
+  <!-- =========================================================
+       ANNIVERSARY LETTER MODAL ("A Note For You, Bachha")
+  ========================================================== -->
+  <div
+    id="letterModal"
+    class="hidden fixed inset-0 z-50 bg-deepBrown/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="letterModalTitle"
+  >
+    <div id="letterModalCard" class="bg-cream border-2 border-dustyPink rounded-3xl max-w-lg w-full p-6 sm:p-9 shadow-2xl relative my-auto lined-paper">
+      <!-- Close Button -->
+      <button
+        type="button"
+        onclick="toggleLetterModal(false)"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-beige hover:bg-dustyPink/40 text-deepBrown font-bold flex items-center justify-center transition"
+        aria-label="Close letter"
+      >
+        ✕
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="text-3xl heartbeat-icon">❤️</span>
+        <h3 id="letterModalTitle" class="font-handwriting text-4xl font-bold text-subtleRed mt-1">
+          To My Bachha,
+        </h3>
+        <p class="font-sansBody text-xs uppercase tracking-widest text-mutedBrown/75">
+          8 December 2026 • Our First Anniversary
+        </p>
+      </div>
+
+      <div class="space-y-3 text-base sm:text-lg text-deepBrown leading-relaxed font-serifBody">
+        <p>
+          Happy one year to us, bachha. When I think back to those ordinary days sitting in the college mess, I still feel grateful every single day that you trusted me enough on 8 December 2025 to walk into this life with me.
+        </p>
+        <p>
+          You have loved me and taken care of me in ways nobody else ever has—bringing me lunch almost every day even when you’re upset with me, letting me hold your hand when I need calm, and giving me a place where I didn’t have to pretend to be strong all the time. Even when I made mistakes, like walking back to the hostel instead of coming after you outside the library, you still forgave me and chose us.
+        </p>
+        <p>
+          I will never forget you holding onto me when I cried and telling me you would never leave me. That moment changed me forever. I am working every single day to build a stable future so I can marry you soon and spend the rest of my life protecting that childlike smile of yours.
+        </p>
+        <p class="font-semibold text-subtleRed">
+          I love you more, bachha. Today, tomorrow, and for every year we have left.
+        </p>
+      </div>
+
+      <div class="mt-6 pt-3 border-t border-mutedBrown/15 flex items-center justify-between">
+        <span class="font-handwriting text-3xl text-deepBrown">Yours always, Anand ❤️</span>
+        <button
+          type="button"
+          onclick="toggleLetterModal(false)"
+          class="px-4 py-2 rounded-full bg-subtleRed text-white font-sansBody text-xs sm:text-sm font-semibold shadow hover:bg-subtleRed/90 transition"
+        >
+          Keep in My Heart
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC (Counter, Flip Mode, Letter Modal, Animations)
+  ========================================================== -->
+  <script>
+    // 1. Live Days Counter since 8 December 2025
+    function updateAnniversaryCounter() {
+      const startDate = new Date('2025-12-08T00:00:00');
+      const now = new Date();
+      const diffTime = Math.max(0, now - startDate);
+      const totalDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+      const counterEl = document.getElementById('liveCounter');
+
+      if (counterEl) {
+        if (totalDays === 365) {
+          counterEl.textContent = '365 Days — Happy 1st Anniversary! ❤️';
+        } else if (totalDays > 365) {
+          counterEl.textContent = `${totalDays} Days of Loving You ❤️`;
+        } else {
+          counterEl.textContent = `365 Days of Loving You ❤️`;
+        }
+      }
+    }
+
+    // 2. Graceful Image Fallback when local files aren't loaded yet
+    function handleImageFallback(imgElement, filename, captionText) {
+      if (imgElement.dataset.fallbackApplied === 'true') return;
+      imgElement.dataset.fallbackApplied = 'true';
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+          <rect width="600" height="600" fill="#EFE6D8"/>
+          <rect x="24" y="24" width="552" height="552" rx="16" fill="#F8F3E9" stroke="#D99B9B" stroke-width="3" stroke-dasharray="10 8"/>
+          <text x="300" y="255" text-anchor="middle" font-family="Georgia, serif" font-size="44" fill="#B84A4A">❤️</text>
+          <text x="300" y="310" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-weight="bold" fill="#5C4938">${captionText}</text>
+          <text x="300" y="348" text-anchor="middle" font-family="sans-serif" font-size="15" fill="#8A725C">Place "${filename}" in repo folder</text>
+          <text x="300" y="374" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#B84A4A">or tap "Preview Local Photos" above</text>
+        </svg>
+      `;
+      imgElement.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // 3. Local Photo Upload Previewer (Matches filenames like 56241.png, 56353.jpg, etc.)
+    const localPhotoInput = document.getElementById('localPhotoInput');
+    if (localPhotoInput) {
+      localPhotoInput.addEventListener('change', (event) => {
+        const files = Array.from(event.target.files || []);
+        if (!files.length) return;
+
+        const fileMap = new Map();
+        files.forEach((file) => {
+          fileMap.set(file.name.toLowerCase(), URL.createObjectURL(file));
+        });
+
+        const allPhotos = Array.from(document.querySelectorAll('.scrapbook-photo'));
+        let matchedCount = 0;
+
+        allPhotos.forEach((img) => {
+          const expected = (img.dataset.filename || '').toLowerCase();
+          if (fileMap.has(expected)) {
+            img.src = fileMap.get(expected);
+            matchedCount++;
+          }
+        });
+
+        if (matchedCount === 0) {
+          allPhotos.forEach((img, index) => {
+            if (files[index]) {
+              img.src = URL.createObjectURL(files[index]);
+              matchedCount++;
+            }
+          });
+        }
+
+        const toast = document.getElementById('photoToast');
+        const toastText = document.getElementById('photoToastText');
+        toastText.textContent = `Loaded ${matchedCount} photo(s) into your scrapbook preview!`;
+        toast.classList.remove('hidden');
+        setTimeout(() => toast.classList.add('hidden'), 4500);
+      });
+    }
+
+    // 4. Scrapbook View Mode Toggle & Reading Progress Bar
+    const sections = Array.from(document.querySelectorAll('.chapter-section'));
+    const navPills = Array.from(document.querySelectorAll('.nav-pill'));
+    const container = document.getElementById('scrapbookContainer');
+    const viewModeToggle = document.getElementById('viewModeToggle');
+    const viewModeLabel = document.getElementById('viewModeLabel');
+    const viewModeIcon = document.getElementById('viewModeIcon');
+    const flipControlsBar = document.getElementById('flipControlsBar');
+    const pageIndicator = document.getElementById('pageIndicator');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const readingProgressBar = document.getElementById('readingProgressBar');
+
+    let isFlipMode = false;
+    let currentPageIndex = 0;
+
+    function updateProgressBar(percent) {
+      if (readingProgressBar) {
+        readingProgressBar.style.width = `${Math.min(100, Math.max(8, percent))}%`;
+      }
+    }
+
+    function updateActiveNavPill(targetId) {
+      navPills.forEach((pill) => {
+        if (pill.dataset.target === targetId) {
+          pill.classList.remove('bg-ivory', 'text-mutedBrown');
+          pill.classList.add('bg-subtleRed', 'text-white', 'font-semibold');
+        } else {
+          pill.classList.remove('bg-subtleRed', 'text-white', 'font-semibold');
+          pill.classList.add('bg-ivory', 'text-mutedBrown');
+        }
+      });
+    }
+
+    function showPage(index) {
+      currentPageIndex = (index + sections.length) % sections.length;
+      sections.forEach((sec, idx) => {
+        sec.classList.toggle('active-page', idx === currentPageIndex);
+        if (idx === currentPageIndex) sec.classList.add('in-view');
+      });
+      const activeSection = sections[currentPageIndex];
+      updateActiveNavPill(activeSection.id);
+      pageIndicator.textContent = `Page ${currentPageIndex + 1} of ${sections.length}`;
+      updateProgressBar(((currentPageIndex + 1) / sections.length) * 100);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToSection(sectionId) {
+      const targetIndex = sections.findIndex((s) => s.id === sectionId);
+      if (targetIndex === -1) return;
+
+      if (isFlipMode) {
+        showPage(targetIndex);
+      } else {
+        updateActiveNavPill(sectionId);
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.classList.add('in-view');
+          const yOffset = -95;
+          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    viewModeToggle.addEventListener('click', () => {
+      isFlipMode = !isFlipMode;
+      if (isFlipMode) {
+        container.classList.add('scrapbook-flip-mode');
+        flipControlsBar.classList.remove('hidden');
+        viewModeLabel.textContent = 'Full Scroll View';
+        viewModeIcon.textContent = '📜';
+        showPage(currentPageIndex);
+      } else {
+        container.classList.remove('scrapbook-flip-mode');
+        flipControlsBar.classList.add('hidden');
+        viewModeLabel.textContent = 'Scrapbook Flip Mode';
+        viewModeIcon.textContent = '📖';
+      }
+    });
+
+    prevPageBtn.addEventListener('click', () => showPage(currentPageIndex - 1));
+    nextPageBtn.addEventListener('click', () => showPage(currentPageIndex + 1));
+
+    navPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        goToSection(pill.dataset.target);
+      });
+    });
+
+    // Update active pill & smooth progress bar on scroll
+    window.addEventListener('scroll', () => {
+      if (isFlipMode) return;
+      let currentId = sections[0].id;
+      sections.forEach((sec, idx) => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= 200) {
+          currentId = sec.id;
+          currentPageIndex = idx;
+        }
+      });
+      updateActiveNavPill(currentId);
+
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 100;
+      updateProgressBar(scrollPercent);
+    });
+
+    // 5. Staggered Scroll Reveal via IntersectionObserver
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    sections.forEach((sec) => sectionObserver.observe(sec));
+
+    // 6. Interactive Heart-Burst & Wax-Seal Break Animations
+    function triggerHeartBurst(event, count = 14) {
+      const originX = event && event.clientX ? event.clientX : window.innerWidth / 2;
+      const originY = event && event.clientY ? event.clientY : window.innerHeight / 2;
+      const icons = ['❤️', '🩷', '💖', '✨', '💕'];
+
+      for (let i = 0; i < count; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'burst-particle';
+        particle.textContent = icons[Math.floor(Math.random() * icons.length)];
+        particle.style.left = `${originX}px`;
+        particle.style.top = `${originY}px`;
+        particle.style.fontSize = `${14 + Math.random() * 14}px`;
+
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+        const distance = 55 + Math.random() * 95;
+        particle.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+        particle.style.setProperty('--ty', `${Math.sin(angle) * distance - 25}px`);
+        particle.style.setProperty('--rot', `${(Math.random() - 0.5) * 70}deg`);
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 1000);
+      }
+    }
+
+    const coverPolaroid = document.getElementById('coverPolaroid');
+    if (coverPolaroid) {
+      coverPolaroid.addEventListener('click', (e) => triggerHeartBurst(e, 16));
+    }
+
+    const sendLoveBtn = document.getElementById('sendLoveBtn');
+    if (sendLoveBtn) {
+      sendLoveBtn.addEventListener('click', (e) => {
+        triggerHeartBurst(e, 18);
+        for (let i = 0; i < 6; i++) {
+          setTimeout(spawnFloatingHeart, i * 160);
+        }
+      });
+    }
+
+    function openWaxSealedLetter(event) {
+      const seal = document.getElementById('waxSealBadge');
+      triggerHeartBurst(event, 20);
+      if (seal) {
+        seal.classList.add('wax-seal-breaking');
+      }
+      setTimeout(() => {
+        toggleLetterModal(true);
+        if (seal) seal.classList.remove('wax-seal-breaking');
+      }, 340);
+    }
+
+    // 7. Anniversary Letter Modal Controls
+    function toggleLetterModal(open) {
+      const modal = document.getElementById('letterModal');
+      const modalCard = document.getElementById('letterModalCard');
+      if (open) {
+        modal.classList.remove('hidden');
+        if (modalCard) {
+          modalCard.classList.remove('letter-unfold-anim');
+          void modalCard.offsetWidth;
+          modalCard.classList.add('letter-unfold-anim');
+        }
+        document.body.style.overflow = 'hidden';
+      } else {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.getElementById('letterModal').addEventListener('click', (e) => {
+      if (e.target.id === 'letterModal') toggleLetterModal(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleLetterModal(false);
+    });
+
+    // 8. Subtle Ambient Floating Hearts & Warm Bokeh Dust Generator
+    function spawnFloatingHeart() {
+      const containerEl = document.getElementById('hearts-container');
+      if (!containerEl) return;
+
+      const heart = document.createElement('span');
+      heart.className = 'floating-heart';
+      const symbols = ['❤️', '🩷', '🤍', '✨', '💕'];
+      heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      heart.style.left = Math.random() * 96 + 'vw';
+      heart.style.fontSize = (12 + Math.random() * 13) + 'px';
+      const duration = 9 + Math.random() * 7;
+      heart.style.animationDuration = duration + 's';
+
+      containerEl.appendChild(heart);
+      setTimeout(() => heart.remove(), duration * 1000);
+    }
+
+    function createWarmBokehDust() {
+      const containerEl = document.getElementById('hearts-container');
+      if (!containerEl) return;
+
+      for (let i = 0; i < 14; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'bokeh-sparkle';
+        const size = 10 + Math.random() * 22;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 98}vw`;
+        dot.style.top = `${Math.random() * 95}vh`;
+        dot.style.animationDuration = `${5 + Math.random() * 6}s`;
+        dot.style.animationDelay = `${Math.random() * 4}s`;
+        containerEl.appendChild(dot);
+      }
+    }
+
+    window.addEventListener('load', () => {
+      updateAnniversaryCounter();
+      createWarmBokehDust();
+      setInterval(spawnFloatingHeart, 2000);
+    });
+  </script>
+</body>
+</html>
